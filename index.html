@@ -3253,7 +3253,7 @@ function svMoney(v){return "RM"+Number(v).toLocaleString("en-MY",{minimumFractio
 function svFreq(v){return ({"2M":"2 bulan sekali","4M":"4 bulan sekali","6M":"6 bulan sekali","SS":"Self-Service"})[v]||"Tiada Kekerapan Service";}
 function svSourcePriority(r){const o=(r.offer||"").toLowerCase();const source=(r.source||"").toLowerCase();return (o===""?0:o.includes("original")?1:10)+(source.includes("pricelist")?0:1);}
 // Only normal/original-price rows, never M&M promotional rows or additional discounts.
-function svRows(){return ALLDATA.filter(r=>r.qc==="READY"&&!/EXTRA SYOK/i.test(r.offer||"")&&pcPromoIsCurrent(r)&&r.monthly!==null&&r.monthly!==undefined&&r.application&&r.application.startsWith("Rental")&&["FIESTA","WOW 5","WOW 7","TRADE X-5","TRADE X-7"].includes(svPromo(r))&&!/mix\s*&\s*match/i.test(r.offer||"")&&!/additional/i.test(r.offer||""));}
+function svRows(){return ALLDATA.filter(r=>r.qc==="READY"&&pcPromoIsCurrent(r)&&r.monthly!==null&&r.monthly!==undefined&&r.application&&r.application.startsWith("Rental")&&["FIESTA","WOW 5","WOW 7","TRADE X-5","TRADE X-7"].includes(svPromo(r))&&!/mix\s*&\s*match/i.test(r.offer||"")&&!/additional/i.test(r.offer||""));}
 function svComparable(r){
   // The official AC sources spell the same P/F series and variant differently.
   // Match by exact model code plus care and service frequency; never mix HP capacities.
